@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#ff8c00">
+    <title>CornHub - Fresh Corn Delivery Across India</title>
+    <meta name="description" content="Order fresh corn online from local vendors across India. Fast delivery, best prices, quality guaranteed. Corn delivery in Delhi, Mumbai, Bangalore, Chennai, Kolkata.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Corn Decorations -->
+    <div class="corn-decoration corn-1">🌽</div>
+    <div class="corn-decoration corn-2">🌽</div>
+    <div class="corn-decoration corn-3">🌽</div>
+    <div class="corn-decoration corn-4">🌽</div>
+    <div class="corn-decoration corn-5">🌽</div>
+    <div class="corn-decoration corn-6">🌽</div>
+    
+    <!-- Animated Particles -->
+    <div class="particles-container">
+        <div class="particle particle-1"></div>
+        <div class="particle particle-2"></div>
+        <div class="particle particle-3"></div>
+        <div class="particle particle-4"></div>
+        <div class="particle particle-5"></div>
+        <div class="particle particle-6"></div>
+        <div class="particle particle-7"></div>
+        <div class="particle particle-8"></div>
+    </div>
+    
+    <!-- Animated Background Shapes -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+    
+    
+    <!-- Live Chat Support -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-toggle" onclick="toggleChat()">
+            <i class="fas fa-comments"></i>
+            <span class="chat-badge">Live</span>
+        </div>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h4>🌽 CornHub Support</h4>
+                <button class="chat-close" onclick="toggleChat()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message bot-message">
+                    <div class="message-avatar">🌽</div>
+                    <div class="message-content">
+                        <p>Hi! I'm your corn assistant. How can I help you today?</p>
+                        <span class="message-time">Just now</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Ask about corn, delivery, or anything...">
+                <button onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="quick-questions">
+                <button class="quick-btn" onclick="askQuestion('What corn dishes do you have?')">Corn Dishes</button>
+                <button class="quick-btn" onclick="askQuestion('How fast is delivery?')">Delivery Time</button>
+                <button class="quick-btn" onclick="askQuestion('Any special offers?')">Offers</button>
+            </div>
+        </div>
+    </div>
+    
+    
+    <script src="script.js">
+    
+    </script>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <i class="fas fa-seedling"></i>
+                <h2>CornHub</h2>
+            </div>
+            <div class="loading-spinner"></div>
+            <p>Loading fresh corn vendors...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <span>CornHub</span>
+                </div>
+                <div class="nav-actions">
+                    <div class="location-selector" onclick="openLocationModal()">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="currentLocation">Select Location</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="cart-icon" onclick="viewCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount" style="display: flex;">0</span>
+                    </div>
+                    <div class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1920&h=1080&fit=crop&crop=center" alt="Fresh Corn Background">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Fresh Corn Delivered to Your Doorstep</h1>
+                <p class="hero-subtitle">Discover authentic corn vendors across India with premium quality and fast delivery.</p>
+                
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search for vendors, corn dishes, or products..." id="searchInput">
+                        <button onclick="searchVendors()">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="location-search">
+                        <input type="text" placeholder="Enter your city or pincode" id="locationInput" maxlength="20">
+                        <button onclick="searchByLocation()">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Corn Vendors Section -->
+    <section class="top-vendors">
+        <div class="container">
+            <div class="section-header">
+                <h2>Top Corn Vendors</h2>
+                <div class="scroll-indicators">
+                    <button class="scroll-btn scroll-left" onclick="scrollVendors('left')">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="scroll-btn scroll-right" onclick="scrollVendors('right')">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                </div>
+            <div class="vendors-scroll-container">
+                <div class="vendors-scroll" id="vendorsScroll">
+                    <!-- Top vendors will be populated here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Popular Cities -->
+<section class="cities">
+    <div class="container">
+        <h2 class="section-title">Popular Cities</h2>
+        <div class="cities-grid">
+            <div class="city-card" onclick="searchCity('Delhi')">
+                <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=300&h=200&fit=crop&crop=center" alt="Delhi">
+                <div class="city-info">
+                    <h3>Delhi</h3>
+                    <p id="delhi-vendors">3 vendors</p>
+                    <div class="city-badge">Most Popular</div>
+                </div>
+            </div>
+            <div class="city-card" onclick="searchCity('Mumbai')">
+                <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=300&h=200&fit=crop&crop=center" alt="Mumbai">
+                <div class="city-info">
+                    <h3>Mumbai</h3>
+                    <p id="mumbai-vendors">3 vendors</p>
+                    <div class="city-badge">Fast Delivery</div>
+                </div>
+            </div>
+            <div class="city-card" onclick="searchCity('Bangalore')">
+                <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=300&h=200&fit=crop&crop=center" alt="Bangalore">
+                <div class="city-info">
+                    <h3>Bangalore</h3>
+                    <p id="bangalore-vendors">2 vendors</p>
+                    <div class="city-badge">Tech Hub</div>
+                </div>
+            </div>
+            <div class="city-card" onclick="searchCity('Chennai')">
+                <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=300&h=200&fit=crop&crop=center" alt="Chennai">
+                <div class="city-info">
+                    <h3>Chennai</h3>
+                    <p id="chennai-vendors">2 vendors</p>
+                    <div class="city-badge">South Special</div>
+                </div>
+            </div>
+            <div class="city-card" onclick="searchCity('Kolkata')">
+                <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=300&h=200&fit=crop&crop=center" alt="Kolkata">
+                <div class="city-info">
+                    <h3>Kolkata</h3>
+                    <p id="kolkata-vendors">2 vendors</p>
+                    <div class="city-badge">Food Capital</div>
+                </div>
+            </div>
+            <div class="city-card" onclick="searchCity('Pune')">
+                <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=300&h=200&fit=crop&crop=center" alt="Pune">
+                <div class="city-info">
+                    <h3>Pune</h3>
+                    <p id="pune-vendors">2 vendors</p>
+                    <div class="city-badge">Student Friendly</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Verified Vendors</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Cities Covered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">25min</div>
+                    <div class="stat-label">Avg Delivery</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Corn Recipe Blog Section -->
+    <section class="corn-recipes">
+        <div class="container">
+            <h2 class="section-title">🍽️ Delicious Corn Recipes</h2>
+            <p class="section-subtitle">Discover amazing ways to cook with fresh corn from our expert chefs</p>
+            
+            <div class="recipes-grid">
+                <div class="recipe-card featured-recipe">
+                    <div class="recipe-image">
+                        <img src="https://images.unsplash.com/photo-1551782450-17144efb9c50?w=400&h=300&fit=crop" alt="Grilled Corn">
+                        <div class="recipe-badge">Chef's Choice</div>
+                    </div>
+                    <div class="recipe-content">
+                        <h3>🔥 Classic Grilled Corn</h3>
+                        <p>Perfect summer treat with butter and spices</p>
+                        <div class="recipe-meta">
+                            <span><i class="fas fa-clock"></i> 15 min</span>
+                            <span><i class="fas fa-user"></i> Easy</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <button class="recipe-btn" onclick="openRecipe('grilled-corn')">View Recipe</button>
+                    </div>
+                </div>
+                
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop" alt="Corn Soup">
+                    </div>
+                    <div class="recipe-content">
+                        <h3>🥣 Creamy Corn Soup</h3>
+                        <p>Comforting soup perfect for rainy days</p>
+                        <div class="recipe-meta">
+                            <span><i class="fas fa-clock"></i> 25 min</span>
+                            <span><i class="fas fa-user"></i> Medium</span>
+                            <span><i class="fas fa-star"></i> 4.7</span>
+                        </div>
+                        <button class="recipe-btn" onclick="openRecipe('corn-soup')">View Recipe</button>
+                    </div>
+                </div>
+                
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400&h=300&fit=crop" alt="Corn Salad">
+                    </div>
+                    <div class="recipe-content">
+                        <h3>🥗 Fresh Corn Salad</h3>
+                        <p>Healthy and refreshing summer salad</p>
+                        <div class="recipe-meta">
+                            <span><i class="fas fa-clock"></i> 10 min</span>
+                            <span><i class="fas fa-user"></i> Easy</span>
+                            <span><i class="fas fa-star"></i> 4.8</span>
+                        </div>
+                        <button class="recipe-btn" onclick="openRecipe('corn-salad')">View Recipe</button>
+                    </div>
+                </div>
+                
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop" alt="Corn Pizza">
+                    </div>
+                    <div class="recipe-content">
+                        <h3>🍕 Corn Pizza</h3>
+                        <p>Unique pizza topping with sweet corn</p>
+                        <div class="recipe-meta">
+                            <span><i class="fas fa-clock"></i> 30 min</span>
+                            <span><i class="fas fa-user"></i> Medium</span>
+                            <span><i class="fas fa-star"></i> 4.6</span>
+                        </div>
+                        <button class="recipe-btn" onclick="openRecipe('corn-pizza')">View Recipe</button>
+                    </div>
+                </div>
+                
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        <img src="https://images.unsplash.com/photo-1551782450-17144efb9c50?w=400&h=300&fit=crop" alt="Corn Fritters">
+                        <div class="recipe-badge">Crispy</div>
+                    </div>
+                    <div class="recipe-content">
+                        <h3>🥞 Corn Fritters</h3>
+                        <p>Crispy golden fritters perfect for breakfast</p>
+                        <div class="recipe-meta">
+                            <span><i class="fas fa-clock"></i> 20 min</span>
+                            <span><i class="fas fa-user"></i> Easy</span>
+                            <span><i class="fas fa-star"></i> 4.8</span>
+                        </div>
+                        <button class="recipe-btn" onclick="openRecipe('corn-fritters')">View Recipe</button>
+                    </div>
+                </div>
+                
+                <div class="recipe-card">
+                    <div class="recipe-image">
+                        <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400&h=300&fit=crop" alt="Corn Tacos">
+                        <div class="recipe-badge">Fresh</div>
+                    </div>
+                    <div class="recipe-content">
+                        <h3>🌮 Corn Tacos</h3>
+                        <p>Fresh and healthy corn-filled tacos</p>
+                        <div class="recipe-meta">
+                            <span><i class="fas fa-clock"></i> 25 min</span>
+                            <span><i class="fas fa-user"></i> Easy</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <button class="recipe-btn" onclick="openRecipe('corn-tacos')">View Recipe</button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Corn Benefits & Nutrition Section -->
+    <section class="corn-benefits">
+        <div class="container">
+            <div class="section-header">
+                <h2>🌽 Why Choose Corn? The Science-Backed Benefits</h2>
+                <p class="section-subtitle">Discover the nutritional power and health benefits of corn, backed by research and trusted by millions</p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Eye Health Protection</h3>
+                    <p>Rich in lutein and zeaxanthin antioxidants that protect against age-related macular degeneration and cataracts.</p>
+                    <div class="research-badge">
+                        <i class="fas fa-flask"></i>
+                        Johns Hopkins Medicine Research
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Heart Health Support</h3>
+                    <p>Fiber content helps reduce cholesterol levels and inflammation, supporting cardiovascular health naturally.</p>
+                    <div class="research-badge">
+                        <i class="fas fa-chart-line"></i>
+                        Science Direct Studies
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Digestive Wellness</h3>
+                    <p>High fiber content promotes healthy digestion and prevents constipation, keeping your gut happy.</p>
+                    <div class="research-badge">
+                        <i class="fas fa-microscope"></i>
+                        PMC Research Database
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Energy & Nutrition</h3>
+                    <p>Provides essential B vitamins, magnesium, potassium, and 3g protein per serving for sustained energy.</p>
+                    <div class="research-badge">
+                        <i class="fas fa-certificate"></i>
+                        Nutritional Research
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Diabetes Management</h3>
+                    <p>Resistant starch content helps regulate blood sugar levels and improves insulin sensitivity.</p>
+                    <div class="research-badge">
+                        <i class="fas fa-heartbeat"></i>
+                        Diabetes Care Studies
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Gluten-Free Natural</h3>
+                    <p>Naturally gluten-free and suitable for those with celiac disease or gluten sensitivity.</p>
+                    <div class="research-badge">
+                        <i class="fas fa-check-circle"></i>
+                        Celiac Foundation Approved
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="trust-indicators">
+                <h3>🔬 Trusted by Research & Healthcare</h3>
+                <div class="trust-logos">
+                    <div class="trust-item">
+                        <i class="fas fa-university"></i>
+                        <span>Johns Hopkins Medicine</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-microscope"></i>
+                        <span>PMC Research Database</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Science Direct</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-heart"></i>
+                        <span>American Heart Association</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Mobile App Download Section -->
+    <section class="mobile-app-section">
+        <div class="container">
+            <div class="app-content">
+                <div class="app-info">
+                    <h2>📱 Get the CornHub App</h2>
+                    <p>Order fresh corn on the go with our mobile app</p>
+                    <ul class="app-features">
+                        <li><i class="fas fa-check"></i> Order in 30 seconds</li>
+                        <li><i class="fas fa-check"></i> Real-time tracking</li>
+                        <li><i class="fas fa-check"></i> Exclusive app-only offers</li>
+                        <li><i class="fas fa-check"></i> Offline recipe collection</li>
+                    </ul>
+                    <div class="app-download-buttons">
+                        <button class="download-btn apple" onclick="downloadApp('apple')">
+                            <i class="fab fa-apple"></i>
+                            <div>
+                                <span>Download on the</span>
+                                <strong>App Store</strong>
+                            </div>
+                        </button>
+                        <button class="download-btn google" onclick="downloadApp('google')">
+                            <i class="fab fa-google-play"></i>
+                            <div>
+                                <span>Get it on</span>
+                                <strong>Google Play</strong>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+                <div class="app-preview">
+                    <div class="phone-mockup">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=300&h=600&fit=crop" alt="CornHub App">
+                        <div class="qr-code">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://cornhub.app" alt="QR Code">
+                            <p>Scan to download</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loyalty Program Section -->
+    <section class="loyalty-program">
+        <div class="container">
+            <h2 class="section-title">🎁 CornHub Rewards Program</h2>
+            <p class="section-subtitle">Earn points with every order and unlock amazing rewards</p>
+            
+            <div class="loyalty-grid">
+                <div class="loyalty-card">
+                    <div class="loyalty-icon">⭐</div>
+                    <h3>Earn Points</h3>
+                    <p>Get 1 point for every ₹10 spent</p>
+                    <div class="points-display">
+                        <span class="current-points" id="currentPoints">0</span>
+                        <span class="points-label">points</span>
+                    </div>
+                </div>
+                
+                <div class="loyalty-card">
+                    <div class="loyalty-icon">🏆</div>
+                    <h3>Achievements</h3>
+                    <p>Unlock badges and milestones</p>
+                    <div class="achievements">
+                        <div class="achievement-badge earned">🌽</div>
+                        <div class="achievement-badge earned">🔥</div>
+                        <div class="achievement-badge earned">⭐</div>
+                        <div class="achievement-badge">👑</div>
+                        <div class="achievement-badge">💎</div>
+                    </div>
+                </div>
+                
+                <div class="loyalty-card">
+                    <div class="loyalty-icon">🎯</div>
+                    <h3>VIP Benefits</h3>
+                    <p>Exclusive perks for loyal customers</p>
+                    <ul class="vip-benefits">
+                        <li>Free delivery on all orders</li>
+                        <li>Early access to new vendors</li>
+                        <li>Special corn varieties</li>
+                        <li>Priority customer support</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="loyalty-actions">
+                <button class="loyalty-btn primary" onclick="viewLoyaltyDashboard()">View My Rewards</button>
+                <button class="loyalty-btn secondary" onclick="referFriend()">Refer a Friend</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability Section -->
+    <section class="sustainability">
+        <div class="container">
+            <h2 class="section-title">🌱 Our Green Promise</h2>
+            <p class="section-subtitle">Committed to sustainable practices and environmental responsibility</p>
+            
+            <div class="sustainability-grid">
+                <div class="sustainability-card">
+                    <div class="sustainability-icon">♻️</div>
+                    <h3>Eco-Friendly Packaging</h3>
+                    <p>100% biodegradable packaging made from corn starch</p>
+                    <div class="impact-metric">-85% plastic waste</div>
+                </div>
+                
+                <div class="sustainability-card">
+                    <div class="sustainability-icon">🚚</div>
+                    <h3>Electric Delivery</h3>
+                    <p>Zero-emission electric vehicles for deliveries</p>
+                    <div class="impact-metric">-2.5kg CO₂ per delivery</div>
+                </div>
+                
+                <div class="sustainability-card">
+                    <div class="sustainability-icon">🌾</div>
+                    <h3>Local Sourcing</h3>
+                    <p>Supporting local farmers within 50km radius</p>
+                    <div class="impact-metric">+200 local farmers</div>
+                </div>
+                
+                <div class="sustainability-card">
+                    <div class="sustainability-icon">💧</div>
+                    <h3>Water Conservation</h3>
+                    <p>Smart irrigation and water-efficient farming</p>
+                    <div class="impact-metric">-40% water usage</div>
+                </div>
+            </div>
+            
+            <div class="sustainability-stats">
+                <div class="stat-item">
+                    <div class="stat-number">1.2M</div>
+                    <div class="stat-label">Plastic bottles saved</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">850K</div>
+                    <div class="stat-label">kg CO₂ reduced</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Local farmers supported</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose CornHub?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Fast Delivery</h3>
+                    <p>Get your corn delivered within 30-45 minutes</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Fresh Quality</h3>
+                    <p>Only the freshest corn from trusted vendors</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Safe & Secure</h3>
+                    <p>Secure payments and safe delivery</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <h3>Best Prices</h3>
+                    <p>Competitive prices with no hidden charges</p>
+                </div>
+            </div>
+            
+            <!-- Mobile Show More Button -->
+            <div class="mobile-show-more" style="display: none;">
+                <button class="show-more-btn" onclick="toggleMobileSections()">
+                    <i class="fas fa-chevron-down"></i>
+                    Show More Features
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Modal -->
+    <div id="locationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Select Your City</h2>
+                <span class="close" onclick="closeLocationModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="location-search-box">
+                    <input type="text" placeholder="Search city..." id="citySearch">
+                </div>
+                <div class="cities-list" id="citiesList">
+                    <!-- Cities will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Shopping Cart</h2>
+                <span class="close" onclick="closeCart()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems"></div>
+                <div class="cart-total">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Delivery:</span>
+                        <span id="delivery">₹30</span>
+                    </div>
+                    <div class="total-row total">
+                        <span>Total:</span>
+                        <span id="total">₹30</span>
+                    </div>
+                </div>
+                <button class="checkout-btn" onclick="proceedToCheckout()">
+                    <i class="fas fa-credit-card"></i>
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Payment Options</h2>
+                <span class="close" onclick="closePaymentModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="payment-options">
+                    <div class="payment-method" onclick="selectPayment('upi')">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>UPI Payment</span>
+                    </div>
+                    <div class="payment-method" onclick="selectPayment('card')">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Credit/Debit Card</span>
+                    </div>
+                    <div class="payment-method" onclick="selectPayment('netbanking')">
+                        <i class="fas fa-university"></i>
+                        <span>Net Banking</span>
+                    </div>
+                    <div class="payment-method" onclick="selectPayment('wallet')">
+                        <i class="fas fa-wallet"></i>
+                        <span>Digital Wallet</span>
+                    </div>
+                    <div class="payment-method" onclick="selectPayment('cod')">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Cash on Delivery</span>
+                    </div>
+                </div>
+                <button class="pay-now-btn" onclick="processPayment()">
+                    <i class="fas fa-lock"></i>
+                    Pay Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CornHub</h3>
+                    <p>Fresh corn delivery across India. Order from local vendors and get the best quality corn delivered to your doorstep.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#vendors">Vendors</a></li>
+                        <li><a href="#cities">Cities</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#help">Help Center</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> support@cornhub.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Available in 50+ cities</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                <p>&copy; 2024 CornHub. All rights reserved. | Made with ❤️ in India</p>
+                    <div class="creator-info">
+                        <p>Crafted with passion by <strong>Shubhangi Singh</strong></p>
+                        <div class="social-creator">
+                            <a href="#" class="creator-link">
+                                <i class="fas fa-code"></i> Developer
+                            </a>
+                            <a href="#" class="creator-link">
+                                <i class="fas fa-heart"></i> Food Lover
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
